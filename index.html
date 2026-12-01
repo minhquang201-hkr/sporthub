@@ -417,8 +417,103 @@
     }
 
     /* ==========================================================================
-       4. MODULE 1: ĐẶT LỊCH & GIỮ CHỖ
+       4. MODULE 1: ĐẶT LỊCH & GIỮ CHỖ & DANH MỤC SÂN BÃI
        ========================================================================== */
+    .venue-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .venue-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .venue-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .venue-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .venue-card:hover {
+      border-color: var(--border-strong);
+      background: #111b2e;
+    }
+
+    .venue-card.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .venue-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .venue-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-maps {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .btn-maps:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .distance-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -818,6 +913,22 @@
 
     <!-- ==================== MODULE 1: ĐẶT LỊCH & GIỮ CHỖ ==================== -->
     <section id="module-booking" class="module-section active">
+
+      <!-- Danh mục sân bãi thực tế + Tìm sân gần tôi nhất -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="venue-toolbar">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 2px;"><i class="fa-solid fa-map-location-dot"></i> Danh Mục Sân Bãi Thể Thao Thực Tế</h2>
+            <p id="geo-status-text" style="font-size: 0.78rem; color: var(--text-muted);">Chọn sân bên dưới để xem lịch trống hoặc định vị GPS tìm sân gần bạn nhất.</p>
+          </div>
+          <button id="btn-find-nearest" class="btn btn-primary" style="padding: 9px 14px; font-size: 0.84rem;" onclick="findNearestCourts()">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <span>📍 Tìm sân gần tôi nhất</span>
+          </button>
+        </div>
+        <div class="venue-grid" id="venue-directory-grid"></div>
+      </div>
+
       <div class="grid-2">
 
         <!-- Left: Sport, Date, Time Slots -->
@@ -858,6 +969,14 @@
               <strong id="sum-court">--</strong>
             </div>
             <div class="summary-row">
+              <span style="color: var(--text-muted);">Địa chỉ</span>
+              <strong id="sum-address" style="text-align: right; max-width: 65%; font-size: 0.8rem;">--</strong>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">SĐT Chủ sân</span>
+              <strong id="sum-owner-phone" style="color: #38bdf8;">--</strong>
+            </div>
+            <div class="summary-row">
               <span style="color: var(--text-muted);">Ngày chơi</span>
               <strong id="sum-date">--</strong>
             </div>
@@ -866,6 +985,11 @@
               <strong id="sum-slots" style="color: #34d399; text-align: right;">Chưa chọn</strong>
             </div>
           </div>
+
+          <a id="sum-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-maps" style="margin-top: 12px; width: 100%; justify-content: center; padding: 9px;">
+            <i class="fa-solid fa-diamond-turn-right"></i>
+            <span>Chỉ đường trên Google Maps</span>
+          </a>
 
           <div class="form-group" style="margin-top: 14px;">
             <label class="form-label">Tên đội / Người giữ chỗ</label>
@@ -1124,8 +1248,39 @@
         name: 'Bóng đá mini (Sân 5/7)',
         icon: 'fa-futbol',
         courts: [
-          { id: 'FB5-A', name: 'Sân 5A (Cỏ nhân tạo)', morning: 250000, afternoon: 300000, evening: 450000 },
-          { id: 'FB7-A', name: 'Sân 7A (Chuẩn thi đấu)', morning: 450000, afternoon: 550000, evening: 750000 },
+          {
+            id: 'FB5-A',
+            name: 'Sân Bóng Đá Z115 (Sân 5A)',
+            address: 'Số 68 Đường Z115, P. Quyết Thắng, TP. Thái Nguyên',
+            ownerPhone: '0912 345 678',
+            lat: 21.5847,
+            lng: 105.8065,
+            morning: 250000,
+            afternoon: 300000,
+            evening: 450000
+          },
+          {
+            id: 'FB7-A',
+            name: 'Sân Bóng Đá Quang Trung (Sân 7A)',
+            address: 'Số 215 Đường Quang Trung, P. Tân Thịnh, TP. Thái Nguyên',
+            ownerPhone: '0988 234 567',
+            lat: 21.5912,
+            lng: 105.8234,
+            morning: 450000,
+            afternoon: 550000,
+            evening: 750000
+          },
+          {
+            id: 'FB5-B',
+            name: 'Cụm Sân Cỏ Nhân Tạo Gang Thép',
+            address: 'Đường Cách Mạng Tháng 8, P. Gia Sàng, TP. Thái Nguyên',
+            ownerPhone: '0904 567 890',
+            lat: 21.5685,
+            lng: 105.8510,
+            morning: 240000,
+            afternoon: 290000,
+            evening: 420000
+          }
         ]
       },
       pickleball: {
@@ -1133,8 +1288,28 @@
         name: 'Pickleball',
         icon: 'fa-table-tennis-paddle-ball',
         courts: [
-          { id: 'PK-01', name: 'Sân Pickleball 1 (Mái che)', morning: 120000, afternoon: 140000, evening: 200000 },
-          { id: 'PK-02', name: 'Sân Pickleball 2 (Ngoài trời)', morning: 100000, afternoon: 120000, evening: 180000 },
+          {
+            id: 'PK-01',
+            name: 'CLB Pickleball Hồ Xương Rồng',
+            address: 'KĐT Hồ Xương Rồng, P. Phan Đình Phùng, TP. Thái Nguyên',
+            ownerPhone: '0977 112 233',
+            lat: 21.5880,
+            lng: 105.8315,
+            morning: 120000,
+            afternoon: 140000,
+            evening: 200000
+          },
+          {
+            id: 'PK-02',
+            name: 'Sân Pickleball Bắc Kạn Arena',
+            address: 'Số 102 Đường Bắc Kạn, P. Hoàng Văn Thụ, TP. Thái Nguyên',
+            ownerPhone: '0936 778 899',
+            lat: 21.6010,
+            lng: 105.8421,
+            morning: 100000,
+            afternoon: 120000,
+            evening: 180000
+          }
         ]
       },
       badminton: {
@@ -1142,8 +1317,28 @@
         name: 'Cầu lông',
         icon: 'fa-feather-pointed',
         courts: [
-          { id: 'BM-01', name: 'Sân Thảm 1 (Trong nhà)', morning: 80000, afternoon: 90000, evening: 130000 },
-          { id: 'BM-02', name: 'Sân Thảm 2 (VIP Đèn LED)', morning: 100000, afternoon: 110000, evening: 150000 },
+          {
+            id: 'BM-01',
+            name: 'Nhà Thi Đấu Cầu Lông Lương Ngọc Quyến',
+            address: 'Số 89 Đường Lương Ngọc Quyến, TP. Thái Nguyên',
+            ownerPhone: '0915 998 877',
+            lat: 21.5941,
+            lng: 105.8390,
+            morning: 80000,
+            afternoon: 90000,
+            evening: 130000
+          },
+          {
+            id: 'BM-02',
+            name: 'Sân Cầu Lông VIP Minh Cầu',
+            address: 'Số 34 Đường Minh Cầu, P. Phan Đình Phùng, TP. Thái Nguyên',
+            ownerPhone: '0963 445 566',
+            lat: 21.5905,
+            lng: 105.8342,
+            morning: 100000,
+            afternoon: 110000,
+            evening: 150000
+          }
         ]
       }
     };
@@ -1301,8 +1496,126 @@
     });
 
     /* ==========================================================================
-       3. MODULE 1: ĐẶT LỊCH & GIỮ CHỖ
+       3. MODULE 1: ĐẶT LỊCH, DANH MỤC SÂN BÃI & GEOLOCATION
        ========================================================================== */
+    let userGeoCoords = null;
+
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function getGoogleMapsUrl(court) {
+      const query = encodeURIComponent(`${court.name}, ${court.address}`);
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    function getAllVenuesWithDistance() {
+      const all = [];
+      Object.values(SPORTS_DATA).forEach(sport => {
+        sport.courts.forEach(c => {
+          const dist = userGeoCoords
+            ? calcDistanceKm(userGeoCoords.lat, userGeoCoords.lng, c.lat, c.lng)
+            : null;
+          all.push({ ...c, sportId: sport.id, sportName: sport.name, sportIcon: sport.icon, distanceKm: dist });
+        });
+      });
+      if (userGeoCoords) {
+        all.sort((a, b) => a.distanceKm - b.distanceKm);
+      }
+      return all;
+    }
+
+    function renderVenueDirectory() {
+      const venues = getAllVenuesWithDistance();
+      const selectedId = AppState.booking.courtId;
+      const grid = document.getElementById('venue-directory-grid');
+
+      grid.innerHTML = venues.map((v, idx) => {
+        const isActive = v.id === selectedId;
+        const distBadge = v.distanceKm !== null
+          ? `<span class="distance-badge">${idx === 0 ? '⭐ Gần nhất • ' : ''}${v.distanceKm.toFixed(1)} km</span>`
+          : '';
+        return `
+          <div class="venue-card ${isActive ? 'active' : ''}" onclick="selectVenueFromDirectory('${v.sportId}', '${v.id}')">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px;">
+                <span class="badge badge-sport" style="font-size: 0.7rem; padding: 3px 8px;">
+                  <i class="fa-solid ${v.sportIcon}"></i> ${v.sportName}
+                </span>
+                ${distBadge}
+              </div>
+              <h4 style="font-size: 0.92rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main);">${v.name}</h4>
+              <div class="venue-meta">
+                <span><i class="fa-solid fa-location-dot" style="color: var(--rose); width: 15px;"></i> ${v.address}</span>
+                <span><i class="fa-solid fa-phone" style="color: var(--blue); width: 15px;"></i> Chủ sân: <strong style="color: var(--text-main);">${v.ownerPhone}</strong></span>
+              </div>
+            </div>
+            <div class="venue-actions">
+              <a href="${getGoogleMapsUrl(v)}" target="_blank" rel="noopener noreferrer" class="btn-maps" onclick="event.stopPropagation()">
+                <i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường trên Google Maps
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectVenueFromDirectory(sportId, courtId) {
+      AppState.booking.sportId = sportId;
+      AppState.booking.courtId = courtId;
+      AppState.booking.selectedHours = [];
+      saveState();
+      renderBookingModule();
+    }
+
+    function findNearestCourts() {
+      const btn = document.getElementById('btn-find-nearest');
+      const statusEl = document.getElementById('geo-status-text');
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'Trình duyệt của bạn không hỗ trợ HTML5 Geolocation API.';
+        showToast('Trình duyệt không hỗ trợ định vị GPS.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Đang định vị GPS...</span>';
+      statusEl.textContent = 'Đang xin quyền truy cập vị trí GPS của bạn...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userGeoCoords = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude
+          };
+          const sortedVenues = getAllVenuesWithDistance();
+          const nearest = sortedVenues[0];
+
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> <span>📍 Tìm sân gần tôi nhất</span>';
+          statusEl.innerHTML = `Đã định vị (${userGeoCoords.lat.toFixed(4)}, ${userGeoCoords.lng.toFixed(4)}). Sân gần nhất: <strong style="color: var(--accent);">${nearest.name} (~${nearest.distanceKm.toFixed(1)} km)</strong>`;
+
+          selectVenueFromDirectory(nearest.sportId, nearest.id);
+          showToast(`Sân gần bạn nhất: ${nearest.name} (${nearest.distanceKm.toFixed(1)} km)`);
+        },
+        (err) => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> <span>📍 Tìm sân gần tôi nhất</span>';
+          statusEl.textContent = 'Không thể lấy vị trí GPS (vui lòng cấp quyền vị trí trên trình duyệt).';
+          showToast('Chưa được cấp quyền vị trí GPS.');
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+
     function getCourtPriceBySession(court, sessionKey) {
       return court[sessionKey];
     }
@@ -1383,12 +1696,17 @@
 
       document.getElementById('sum-sport').textContent = sport.name;
       document.getElementById('sum-court').textContent = currentCourt.name;
+      document.getElementById('sum-address').textContent = currentCourt.address;
+      document.getElementById('sum-owner-phone').textContent = currentCourt.ownerPhone;
+      document.getElementById('sum-maps-link').href = getGoogleMapsUrl(currentCourt);
       document.getElementById('sum-date').textContent = date;
       document.getElementById('sum-slots').textContent = sorted.length
         ? sorted.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')
         : 'Chưa chọn';
       document.getElementById('sum-total-price').textContent = formatVND(total);
       document.getElementById('btn-confirm-booking').disabled = sorted.length === 0;
+
+      renderVenueDirectory();
     }
 
     function selectSport(sportId) {
