@@ -963,9 +963,219 @@
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
       animation: fadeUp 0.2s ease-out;
     }
+
+    /* Desktop Sidebar Layout (>= 768px) */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .desktop-sidebar {
+      display: none;
+    }
+    .app-main-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 768px) {
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 260px;
+        flex-shrink: 0;
+        background: #0b1329;
+        border-right: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        z-index: 45;
+      }
+    }
+    .sidebar-brand {
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sidebar-nav {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-nav .tab-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 14px;
+    }
+
+    /* Khu vực đáy Sidebar */
+    .sidebar-user-footer {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: auto;
+    }
+
+    /* Nút Đăng nhập khi chưa login */
+    .btn-sidebar-login {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-sidebar-login:hover { background: #059669; }
+
+    /* Thẻ User khi đã đăng nhập */
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      background: #0284c7;
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .user-info { flex: 1; overflow: hidden; }
+    .user-info .user-name {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-info .user-status {
+      color: #10b981;
+      font-size: 0.75rem;
+    }
+
+    /* Nút icon đăng xuất màu đỏ/xám */
+    .btn-icon-logout {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .btn-icon-logout:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    /* Popup Modal */
+    .login-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .login-modal-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 380px;
+      padding: 20px;
+      color: #f8fafc;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h3 { margin: 0; color: #10b981; font-size: 1.15rem; }
+    .btn-close { font-size: 22px; cursor: pointer; color: #94a3b8; }
+    .modal-form label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 5px; }
+    .modal-form input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    .modal-foot { display: flex; gap: 10px; }
+    .btn-confirm { flex: 1; background: #10b981; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .btn-cancel { flex: 1; background: #475569; color: #fff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
   </style>
 </head>
 <body>
+<div class="app-shell">
+
+  <!-- ==================== DESKTOP SIDEBAR (>= 768px) ==================== -->
+  <aside class="desktop-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <div class="brand-title">Sport<span>Hub</span></div>
+        <div class="brand-sub">Quản Lý Sân &amp; Ghép Kèo</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Điều hướng Sidebar">
+      <button class="tab-btn active" data-tab="booking">
+        <i class="fa-solid fa-calendar-check"></i> Đặt Sân
+      </button>
+      <button class="tab-btn" data-tab="split">
+        <i class="fa-solid fa-qrcode"></i> Chia Tiền &amp; Quét QR
+      </button>
+      <button class="tab-btn" data-tab="matchmaking">
+        <i class="fa-solid fa-people-group"></i> Bảng Tin Tìm Đối
+      </button>
+    </nav>
+
+    <!-- KHU VỰC USER / ĐĂNG NHẬP Ở ĐÁY SIDEBAR -->
+    <div class="sidebar-user-footer">
+      <!-- Trạng thái 1: Chưa đăng nhập -->
+      <button id="btnSidebarLogin" class="btn-sidebar-login" onclick="openLoginModal()">
+        <span class="login-icon">👤</span> Đăng nhập
+      </button>
+
+      <!-- Trạng thái 2: Đã đăng nhập -->
+      <div id="sidebarUserProfile" class="user-profile-badge" style="display: none;">
+        <div class="user-avatar" id="avatarDisplay">MQ</div>
+        <div class="user-info">
+          <div class="user-name" id="userNameDisplay">Minh Quang</div>
+          <div class="user-status">● Đang hoạt động</div>
+        </div>
+        <button class="btn-icon-logout" onclick="handleLogout()" title="Đăng xuất">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-main-wrap">
 
   <!-- ==================== HEADER & NAVIGATION ==================== -->
   <header class="app-header">
@@ -1002,7 +1212,7 @@
               <i class="fa-solid fa-circle-user" style="color: #10b981;"></i>
               <span>Xin chào, <strong id="user-greeting-name"></strong></span>
             </span>
-            <button class="btn-logout" onclick="logoutUser()">
+            <button class="btn-logout" onclick="handleLogout()">
               <i class="fa-solid fa-right-from-bracket"></i>
               <span>Đăng xuất</span>
             </button>
@@ -1329,37 +1539,27 @@
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- ==================== LOGIN MODAL ==================== -->
-  <div id="login-modal" class="modal-overlay" onclick="if(event.target===this) closeLoginModal()">
-    <div class="modal-box">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h3 style="font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-          <i class="fa-solid fa-circle-user" style="color: #10b981;"></i>
-          <span>Đăng nhập SportHub</span>
-        </h3>
-        <button onclick="closeLoginModal()" style="border: none; background: transparent; color: var(--text-muted); font-size: 1.1rem; cursor: pointer;">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  </div><!-- /.app-main-wrap -->
+</div><!-- /.app-shell -->
+
+  <!-- MODAL POPUP ĐĂNG NHẬP -->
+  <div id="loginModal" class="login-modal-overlay" style="display: none;" onclick="if(event.target===this) closeLoginModal()">
+    <div class="login-modal-card">
+      <div class="modal-head">
+        <h3>⚽ Đăng Nhập SportHub</h3>
+        <span class="btn-close" onclick="closeLoginModal()">&times;</span>
       </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px;">
-        Nhập tên và số điện thoại để tự động điền thông tin khi đặt sân &amp; đăng tin tìm đối.
-      </p>
-      <form id="login-form" onsubmit="submitLogin(event)">
-        <div class="form-group">
-          <label class="form-label">Tên người dùng</label>
-          <input type="text" id="login-name" class="form-control" required placeholder="VD: Minh Quang" />
-        </div>
-        <div class="form-group" style="margin-bottom: 18px;">
-          <label class="form-label">Số điện thoại (Zalo liên hệ)</label>
-          <input type="tel" id="login-phone" class="form-control" required placeholder="VD: 0909123456" />
-        </div>
-        <div style="display: flex; gap: 10px;">
-          <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeLoginModal()">Hủy</button>
-          <button type="submit" class="btn btn-primary" style="flex: 1.5; background: #10b981;">
-            <i class="fa-solid fa-check"></i> Xác nhận
-          </button>
-        </div>
-      </form>
+      <div class="modal-form">
+        <label>Họ và tên người dùng:</label>
+        <input type="text" id="loginUsername" placeholder="Nhập tên (VD: Minh Quang, Phú...)" />
+        
+        <label>Số điện thoại (để nhận kèo):</label>
+        <input type="tel" id="loginPhone" placeholder="Nhập số điện thoại..." />
+      </div>
+      <div class="modal-foot">
+        <button class="btn-confirm" onclick="handleLogin()">Xác nhận</button>
+        <button class="btn-cancel" onclick="closeLoginModal()">Hủy</button>
+      </div>
     </div>
   </div>
 
@@ -2164,67 +2364,83 @@
     }
 
     /* ==========================================================================
-       6. ĐĂNG NHẬP / ĐĂNG XUẤT & ĐỒNG BỘ FORM (LOCALSTORAGE)
+       6. ĐĂNG NHẬP / ĐĂNG XUẤT Ở SIDEBAR & HEADER (LOCALSTORAGE)
        ========================================================================== */
-    const USER_STORAGE_KEY = 'sporthub_user';
-    let currentUser = loadUserSession();
+    const USER_STORAGE_KEY = 'sporthub_logged_user';
+    let currentUser = null;
 
-    function loadUserSession() {
-      try {
-        const raw = localStorage.getItem(USER_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
+    document.addEventListener("DOMContentLoaded", () => {
+      checkLoginState();
+    });
+
+    function checkLoginState() {
+      const saved = localStorage.getItem(USER_STORAGE_KEY);
+      const loginBtn = document.getElementById("btnSidebarLogin");
+      const userBox = document.getElementById("sidebarUserProfile");
+      const headerLoginBtn = document.getElementById("btn-open-login");
+      const headerSessionBox = document.getElementById("user-session-box");
+      const headerGreetingName = document.getElementById("user-greeting-name");
+
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        document.getElementById("userNameDisplay").textContent = currentUser.name;
+
+        // Tự động lấy 2 ký tự đầu làm Avatar (Ví dụ: Minh Quang -> MQ)
+        const initials = currentUser.name.split(" ").filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(-2);
+        document.getElementById("avatarDisplay").textContent = initials || "U";
+
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+
+        headerLoginBtn.style.display = "none";
+        headerSessionBox.style.display = "inline-flex";
+        headerGreetingName.textContent = currentUser.name;
+        syncUserToForms();
+      } else {
+        currentUser = null;
+        loginBtn.style.display = "flex";
+        userBox.style.display = "none";
+
+        headerLoginBtn.style.display = "inline-flex";
+        headerSessionBox.style.display = "none";
+        headerGreetingName.textContent = "";
       }
     }
 
     function openLoginModal() {
-      document.getElementById('login-modal').classList.add('open');
-      document.getElementById('login-name').focus();
+      document.getElementById("loginModal").style.display = "flex";
+      document.getElementById("loginUsername").focus();
     }
 
     function closeLoginModal() {
-      document.getElementById('login-modal').classList.remove('open');
+      document.getElementById("loginModal").style.display = "none";
     }
 
-    function submitLogin(e) {
-      e.preventDefault();
-      const name = document.getElementById('login-name').value.trim();
-      const phone = document.getElementById('login-phone').value.trim();
-      if (!name || !phone) return;
+    function handleLogin() {
+      const name = document.getElementById("loginUsername").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
 
-      currentUser = { name, phone };
-      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
-      document.getElementById('login-form').reset();
+      if (!name) {
+        alert("Vui lòng nhập họ tên của bạn!");
+        return;
+      }
+
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, phone }));
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("loginPhone").value = "";
+      checkLoginState();
       closeLoginModal();
-      renderAuthUI();
-      syncUserToForms();
       showToast(`Xin chào, ${name}! Bạn đã đăng nhập thành công.`);
     }
 
-    function logoutUser() {
-      localStorage.removeItem(USER_STORAGE_KEY);
-      currentUser = null;
-      renderAuthUI();
-      document.getElementById('booking-customer-input').value = 'FC Anh Em';
-      document.getElementById('post-team').value = '';
-      document.getElementById('post-phone').value = '';
-      showToast('Đã đăng xuất tài khoản.');
-    }
-
-    function renderAuthUI() {
-      const btnLogin = document.getElementById('btn-open-login');
-      const sessionBox = document.getElementById('user-session-box');
-      const greetingName = document.getElementById('user-greeting-name');
-
-      if (currentUser && currentUser.name) {
-        btnLogin.style.display = 'none';
-        sessionBox.style.display = 'inline-flex';
-        greetingName.textContent = currentUser.name;
-      } else {
-        btnLogin.style.display = 'inline-flex';
-        sessionBox.style.display = 'none';
-        greetingName.textContent = '';
+    function handleLogout() {
+      if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+        localStorage.removeItem(USER_STORAGE_KEY);
+        checkLoginState();
+        document.getElementById('booking-customer-input').value = 'FC Anh Em';
+        document.getElementById('post-team').value = '';
+        document.getElementById('post-phone').value = '';
+        showToast('Đã đăng xuất tài khoản.');
       }
     }
 
@@ -2232,15 +2448,16 @@
       if (!currentUser) return;
       document.getElementById('booking-customer-input').value = currentUser.name;
       document.getElementById('post-team').value = currentUser.name;
-      document.getElementById('post-phone').value = currentUser.phone;
+      if (currentUser.phone) {
+        document.getElementById('post-phone').value = currentUser.phone;
+      }
     }
 
     /* ==========================================================================
        7. INITIALIZATION
        ========================================================================== */
     function initApp() {
-      renderAuthUI();
-      syncUserToForms();
+      checkLoginState();
       syncSplitInputsFromState();
       setSplitMode(AppState.split.mode || 'equal');
       renderBookingModule();
