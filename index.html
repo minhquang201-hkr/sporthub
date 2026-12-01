@@ -1288,7 +1288,7 @@
               <strong id="sum-court">--</strong>
             </div>
             <div class="summary-row">
-              <span style="color: var(--text-muted);">Địa chỉ</span>
+              <span style="color: var(--text-muted);">Địa điểm sân:</span>
               <strong id="sum-address" style="text-align: right; max-width: 65%; font-size: 0.8rem;">--</strong>
             </div>
             <div class="summary-row">
@@ -1307,12 +1307,16 @@
 
           <a id="sum-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-maps" style="margin-top: 12px; width: 100%; justify-content: center; padding: 9px;">
             <i class="fa-solid fa-diamond-turn-right"></i>
-            <span>Chỉ đường trên Google Maps</span>
+            <span>Chỉ đường Google Maps</span>
           </a>
 
           <div class="form-group" style="margin-top: 14px;">
-            <label class="form-label">Tên đội / Người giữ chỗ</label>
+            <label class="form-label">Tên người đặt</label>
             <input type="text" id="booking-customer-input" class="form-control" value="FC Anh Em" placeholder="Nhập tên đội hoặc tên bạn..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số điện thoại</label>
+            <input type="tel" id="booking-phone-input" class="form-control" value="0909 123 456" placeholder="Nhập số điện thoại liên hệ..." />
           </div>
 
           <div class="summary-total">
@@ -1903,7 +1907,7 @@
             </div>
             <div class="venue-actions">
               <a href="${getGoogleMapsUrl(v)}" target="_blank" rel="noopener noreferrer" class="btn-maps" onclick="event.stopPropagation()">
-                <i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường trên Google Maps
+                📍 Bản đồ
               </a>
             </div>
           </div>
@@ -2438,6 +2442,7 @@
         localStorage.removeItem(USER_STORAGE_KEY);
         checkLoginState();
         document.getElementById('booking-customer-input').value = 'FC Anh Em';
+        document.getElementById('booking-phone-input').value = '0909 123 456';
         document.getElementById('post-team').value = '';
         document.getElementById('post-phone').value = '';
         showToast('Đã đăng xuất tài khoản.');
@@ -2449,6 +2454,7 @@
       document.getElementById('booking-customer-input').value = currentUser.name;
       document.getElementById('post-team').value = currentUser.name;
       if (currentUser.phone) {
+        document.getElementById('booking-phone-input').value = currentUser.phone;
         document.getElementById('post-phone').value = currentUser.phone;
       }
     }
