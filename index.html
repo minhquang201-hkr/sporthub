@@ -1219,6 +1219,10 @@
           </div>
         </div>
 
+        <button class="btn-reset" onclick="shareSportHubLink()" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399;" title="Copy link gửi qua Zalo/Messenger">
+          <span>🔗 Chia sẻ cho bạn bè</span>
+        </button>
+
         <button class="btn-reset" onclick="resetDemoData()" title="Khôi phục dữ liệu mẫu">
           <i class="fa-solid fa-rotate-left"></i>
           <span>Reset Mẫu</span>
@@ -1808,6 +1812,19 @@
       renderMatchmaking();
       switchTab('booking');
       showToast('Đã khôi phục dữ liệu mẫu ban đầu!');
+    }
+
+    function shareSportHubLink() {
+      const url = 'https://sporthub-seven-xi.vercel.app';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Đã copy link SportHub! Hãy dán gửi qua Zalo/Messenger.');
+        }).catch(() => {
+          prompt('Copy link bên dưới để chia sẻ:', url);
+        });
+      } else {
+        prompt('Copy link bên dưới để chia sẻ:', url);
+      }
     }
 
     function showToast(msg) {
